@@ -1,0 +1,33 @@
+# Kids Cartoons: how to make a day's videos
+
+Every run makes **2 new stories x 3 languages (English, Hindi, Punjabi) = 6 films of 10+ minutes, plus 6 Shorts**, and queues them for the YouTube channel **Kids Cartoons**.
+
+## Files
+- `epN_story.py`: the script. `TITLE={'en':(big,small),'hi':..,'pa':..}`; `SC[scene]` is a list of pauses (floats), cue marks (strings) and lines `(who, English, Hindi, Punjabi)`. Optional `CLIP={'epN':(scene, start cue, end cue)}` picks the 20 to 35 second Short. Copy the shape of `ep2_story.py`.
+- `epN_scenes.py`: one drawing function per scene, plus new places, props and characters. Copy the shape of `ep2_scenes.py` (it ends with `from scenes import sub` and `FN=...`).
+- `epN_audio.py`: `CUES` (music per stretch) and `effects()`. Styles are in `audio.py`; `song:<passes>:<voices>` makes a sung number.
+- `thumb.py`: add a branch for each new episode, with words in all three languages.
+- Characters: mina, toby, gus, mayor, ann, bob, lee, rosa (`char`/`A`), `puff`, `grandma`, `duck`, `owl`, `echo` (in ep2_scenes). Moods: happy sad angry scared surprised laugh shy closed sleepy. Poses: `POSE` in eng.py, and `dance`.
+- `sub` is added to every film automatically: the hand taps Subscribe, then the bell. Never remove it, the user asked for it.
+
+## Steps
+1. `bash setup.sh`. 2. Read EPISODES.md and the user's plan document; choose 2 ideas (the user's own ideas first). 3. Write both scripts. 4. `EP=epN CL=en python3 tts.py`, then print `Scene(n).m` and `.lines` and write scenes against the REAL line numbers. 5. Draw test frames of every scene with `shot()` in `render.py`, look at them, fix them. Test one tall frame too (`VERT=1`). 6. `bash make_day.sh epA epB` in the background and wait for ALLDONE. 7. Check. 8. Queue. 9. Save the studio.
+
+## Quality rules
+- Real stories with a problem, a turn, jokes, a running gag and a warm idea shown through action. No two episodes with the same plot shape. Each story needs at least one brand new place and one new prop or character. YouTube takes monetization from channels that look templated.
+- Gentle for ages 3 to 8. Nothing frightening for long, nothing dangerous to copy. All original: no existing characters, songs, brands or real people.
+- Translate naturally, not word for word. Hindi names: मीना, टोबी, पफ़, दादाजी, धूलनगर. Punjabi: ਮੀਨਾ, ਟੋਬੀ, ਪਫ, ਦਾਦਾ ਜੀ, ਧੂੜਪੁਰ. Punjabi lines end with "." and never "।", and use only the letters the voice knows.
+- Aim for 55 to 75 percent of the length being speech. `tts.py` stretches pauses to reach 10+ minutes, up to 1.6 times; English is the shortest, so check it.
+- Pass `ww=` to `cam()` in ground scenes. Look for hands over faces and people hidden behind others.
+
+## Checks before queueing
+Every film is 10:00 or longer with picture and sound of equal length; every Short is under 60 seconds and 1080x1920; look at frames from the start, middle and end of each; run speech recognition on a sample of lines per language (whisper small for Hindi; it is weak at Punjabi). If a film fails and can't be fixed, leave that film out and say so. Never queue a broken film.
+
+## Queueing (main branch of this repository)
+1. Clone `main` separately. If its `queue.json` holds films whose `publishAt` is still in the future by more than 24 hours and that this run didn't make, stop and report, so nothing is overwritten.
+2. Write `day.json`: 12 entries. Films need `thumb`; Shorts don't. `language` en, hi or pa. `privacy` "public". `publishAt` = 22:00 America/Toronto on the target date, with the right offset (-05:00 winter, -04:00 summer). Titles up to 100 characters in the film's own language with a few English search words; Shorts' titles end with #shorts. Descriptions in the film's language, with chapters for the films.
+3. `python3 queue_video.py day.json <main clone>`, then in that clone: `git checkout -q --orphan fresh && git add -A && git commit -qm "Videos" && git branch -M main && git push -f origin main`. Only this drop-box branch may be force-pushed. If the push is too large, push in two commits.
+4. The user's own Google script checks every hour and uploads them as scheduled videos, already marked made for kids. They go public by themselves at `publishAt`. Say "queued", not "posted".
+
+## Saving the studio (studio branch)
+Commit new episode files and EPISODES.md to `studio` with a normal push. Don't commit voices, renders or models.

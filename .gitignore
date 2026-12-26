@@ -1,0 +1,13 @@
+vo/
+out/
+aud/
+log/
+final/
+*.bin
+*.onnx
+*.wav
+*.mp4
+*.png
+__pycache__/
+ws_*.txt
+list*.txt
