@@ -6,7 +6,7 @@ for i in range(12):
     c.save(); c.rotate(i*30+8); c.drawPath(poly([(0,0),(-150,-1500),(150,-1500)]),F(0xFFFFFF,.16)); c.restore()
 c.restore()
 char(c,'mina',650,2215,5.1,1,1.2,pose='tum',emo='happy',talk=.75,look=(.45,-.15),shadow=False,noarms=False)
-puff(c,1085,470,3.0,.55,'laugh',.75,face=-1,look=(.3,.2),arms='up')
+puff(c,1010,480,2.75,.55,'laugh',.75,face=-1,look=(.3,.2),arms='up')
 im=s.makeImageSnapshot(); o=skia.Surface(800,800); q=o.getCanvas(); M=skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear)
 q.drawImageRect(im,skia.Rect.MakeWH(800,800),M); o.makeImageSnapshot().save('/home/claude/film/final/Kids Cartoons channel picture.png')
 p=skia.Surface(1300,820); d=p.getCanvas(); d.clear(0xff181818); x=10
