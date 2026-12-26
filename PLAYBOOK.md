@@ -25,9 +25,14 @@ Every film is 10:00 or longer with picture and sound of equal length; every Shor
 
 ## Queueing (main branch of this repository)
 1. Clone `main` separately. If its `queue.json` holds films whose `publishAt` is still in the future by more than 24 hours and that this run didn't make, stop and report, so nothing is overwritten.
-2. Write `day.json`: 12 entries. Films need `thumb`; Shorts don't. `language` en, hi or pa. `privacy` "public". `publishAt` = 22:00 America/Toronto on the target date, with the right offset (-05:00 winter, -04:00 summer). Titles up to 100 characters in the film's own language with a few English search words; Shorts' titles end with #shorts. Descriptions in the film's language, with chapters for the films.
-3. `python3 queue_video.py day.json <main clone>`, then in that clone: `git checkout -q --orphan fresh && git add -A && git commit -qm "Videos" && git branch -M main && git push -f origin main`. Only this drop-box branch may be force-pushed. If the push is too large, push in two commits.
+2. Write `day.json`: 12 entries (`example_mkday.py` shows how, with chapters worked out from the real scene lengths). Films need `thumb`; Shorts don't. `language` en, hi or pa. `privacy` "public". `publishAt` = 22:00 America/Toronto on the target date, with the right offset (-05:00 winter, -04:00 summer). Titles up to 100 characters in the film's own language with a few English search words; Shorts' titles end with #shorts. Descriptions in the film's language, with chapters for the films.
+3. `python3 queue_video.py day.json <main clone>`, then `bash push_queue.sh <main clone>`. It must print PUSHED 12 videos. Only `main` and `upload-parts` in this repository may ever be force-pushed; never `studio`.
 4. The user's own Google script checks every hour and uploads them as scheduled videos, already marked made for kids. They go public by themselves at `publishAt`. Say "queued", not "posted".
 
 ## Saving the studio (studio branch)
 Commit new episode files and EPISODES.md to `studio` with a normal push. Don't commit voices, renders or models.
+
+## Practical notes
+- Record all voices before rendering: recording and rendering together makes both about four times slower.
+- The workspace can restart in the middle. Files survive, so remove `out/*/tmp_*` and run `make_day.sh` again: finished pieces are kept.
+- `asr2.py <every nth line>` checks speech (needs EP and CL). It reads Hindi roughly and often fails on Punjabi, so for Punjabi check that each line has a sensible length and loudness.

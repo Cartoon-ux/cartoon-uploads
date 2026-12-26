@@ -1,0 +1,22 @@
+import json,os,sys
+from datetime import datetime; from zoneinfo import ZoneInfo
+os.environ.setdefault('EP','ep1')
+P=datetime(2026,12,27,22,0,tzinfo=ZoneInfo('America/Toronto')).isoformat()
+sub={'en':'Subscribe for a new cartoon every day!','hi':'रोज़ नए कार्टून के लिए सब्सक्राइब करें!','pa':'ਰੋਜ਼ ਨਵੇਂ ਕਾਰਟੂਨਾਂ ਲਈ ਸਬਸਕ੍ਰਾਈਬ ਕਰੋ!'}
+T={('ep1','en'):("Mina and the Lost Cloud ☁️ | Animated Story for Kids","A tiny cloud falls out of the sky, and only Mina can help him find his way home. A funny, gentle cartoon about friendship, being brave, and what the thunder is really saying.",["The Fall","The Town That Frowned","A Sneeze on the Washing Line","How to Make a Cloud Rain","The Rain Machine","The Rescue","The Flying Bathtub","Up in the Sky","What the Thunder Said","Grandma","Rain!","Calling You Home","The End","Subscribe"]),
+('ep1','hi'):("मीना और खोया हुआ बादल ☁️ | Hindi Cartoon Story for Kids","एक नन्हा बादल आसमान से गिर जाता है, और सिर्फ़ मीना ही उसे घर पहुँचा सकती है। दोस्ती और बहादुरी की एक मज़ेदार, प्यारी कहानी।",["बादल गिर गया","घूरने वाला शहर","रस्सी पर छींक","बादल कैसे बरसे","बारिश मशीन","छोटे चोर","उड़ता बाथटब","आसमान में","गरज ने क्या कहा","दादी","बारिश!","घर का बुलावा","समाप्त","सब्सक्राइब"]),
+('ep1','pa'):("ਮੀਨਾ ਤੇ ਗੁਆਚਿਆ ਬੱਦਲ ☁️ | Punjabi Cartoon Story for Kids","ਇੱਕ ਨਿੱਕਾ ਬੱਦਲ ਅਸਮਾਨ ਤੋਂ ਡਿੱਗ ਪੈਂਦਾ ਹੈ, ਤੇ ਸਿਰਫ਼ ਮੀਨਾ ਹੀ ਉਸਨੂੰ ਘਰ ਪਹੁੰਚਾ ਸਕਦੀ ਹੈ। ਦੋਸਤੀ ਤੇ ਬਹਾਦਰੀ ਦੀ ਇੱਕ ਮਜ਼ੇਦਾਰ, ਪਿਆਰੀ ਕਹਾਣੀ।",["ਬੱਦਲ ਡਿੱਗ ਪਿਆ","ਘੂਰਨ ਵਾਲਾ ਸ਼ਹਿਰ","ਰੱਸੀ ਉੱਤੇ ਛਿੱਕ","ਬੱਦਲ ਕਿਵੇਂ ਵਰ੍ਹੇ","ਮੀਂਹ ਮਸ਼ੀਨ","ਛੋਟੇ ਚੋਰ","ਉੱਡਦਾ ਬਾਥਟਬ","ਅਸਮਾਨ ਵਿੱਚ","ਗਰਜ ਨੇ ਕੀ ਕਿਹਾ","ਦਾਦੀ ਜੀ","ਮੀਂਹ!","ਘਰ ਦਾ ਬੁਲਾਵਾ","ਸਮਾਪਤ","ਸਬਸਕ੍ਰਾਈਬ"]),
+('ep2','en'):("Toby and the Cheeky Echo 🎵 | Animated Story for Kids","Toby is too shy to sing, until he meets an echo with opinions of its own. A funny musical cartoon about kindness, saying sorry, and finding your voice.",["The Old Canyon","The Singing Contest","With Pickle, Please","The Noisy Guest","Free Cake for Everybody","Much Too Quiet","The Cave of Lost Sounds","Everybody's Song","What You Send Out","The End","Subscribe"]),
+('ep2','hi'):("टोबी और शरारती गूँज 🎵 | Hindi Cartoon Story for Kids","टोबी को सबके सामने गाने में शर्म आती है। फिर उसे मिलती है एक ऐसी गूँज, जो अपनी मर्ज़ी से बोलती है! प्यार से बोलने और माफ़ी माँगने की एक मज़ेदार कहानी।",["पुरानी घाटी","गायन प्रतियोगिता","अचार के साथ, प्लीज़","शोर वाला मेहमान","सबके लिए केक","बहुत ज़्यादा सन्नाटा","खोई आवाज़ों की गुफा","सबका गाना","जो भेजोगे वही लौटेगा","समाप्त","सब्सक्राइब"]),
+('ep2','pa'):("ਟੋਬੀ ਤੇ ਸ਼ਰਾਰਤੀ ਗੂੰਜ 🎵 | Punjabi Cartoon Story for Kids","ਟੋਬੀ ਨੂੰ ਸਾਰਿਆਂ ਸਾਹਮਣੇ ਗਾਉਣ ਤੋਂ ਸ਼ਰਮ ਆਉਂਦੀ ਹੈ। ਫਿਰ ਉਸਨੂੰ ਮਿਲਦੀ ਹੈ ਇੱਕ ਅਜਿਹੀ ਗੂੰਜ, ਜੋ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਬੋਲਦੀ ਹੈ! ਪਿਆਰ ਨਾਲ ਬੋਲਣ ਤੇ ਮਾਫ਼ੀ ਮੰਗਣ ਦੀ ਇੱਕ ਮਜ਼ੇਦਾਰ ਕਹਾਣੀ।",["ਪੁਰਾਣੀ ਘਾਟੀ","ਗਾਇਕੀ ਮੁਕਾਬਲਾ","ਅਚਾਰ ਦੇ ਨਾਲ, ਜੀ","ਰੌਲੇ ਵਾਲਾ ਮਹਿਮਾਨ","ਸਾਰਿਆਂ ਲਈ ਕੇਕ","ਬਹੁਤ ਜ਼ਿਆਦਾ ਚੁੱਪ","ਗੁਆਚੀਆਂ ਆਵਾਜ਼ਾਂ ਦੀ ਗੁਫਾ","ਸਾਰਿਆਂ ਦਾ ਗੀਤ","ਜੋ ਭੇਜੋਗੇ ਉਹੀ ਮੁੜੇਗਾ","ਸਮਾਪਤ","ਸਬਸਕ੍ਰਾਈਬ"])}
+S={('ep1','en'):"Who Turned Off the Lights? 😂 Funny Cloud Cartoon #shorts",('ep1','hi'):"बत्ती किसने बुझाई? 😂 Funny Hindi Cartoon #shorts",('ep1','pa'):"ਬੱਤੀ ਕਿਸਨੇ ਬੁਝਾਈ? 😂 Funny Punjabi Cartoon #shorts",('ep2','en'):"The Echo That Ordered Lunch! 😂 Funny Cartoon #shorts",('ep2','hi'):"गूँज ने खाना मँगवाया! 😂 Funny Hindi Cartoon #shorts",('ep2','pa'):"ਗੂੰਜ ਨੇ ਰੋਟੀ ਮੰਗੀ! 😂 Funny Punjabi Cartoon #shorts"}
+L=[]; import subprocess
+for (e,l),(t,d,ch) in T.items():
+    F=f'/home/claude/film/final/{e}_{l}'
+    ds=[float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'/home/claude/film/out/{e}_{l}/{s}.mp4'],capture_output=True,text=True).stdout) for s in json.loads(subprocess.run(['python3','-c','import json;from story import SC;print(json.dumps(list(SC)))'],capture_output=True,text=True,env=dict(os.environ,EP=e,CL=l),cwd='/home/claude/film').stdout)]
+    assert len(ds)==len(ch),(e,l,len(ds),len(ch)); x=0; C=[]
+    for n,q in zip(ch,ds): C.append(f'{int(x)//60}:{int(x)%60:02d} {n}'); x+=q
+    tg=['cartoon','kids cartoon','story for kids','animated story',{'en':'english cartoon','hi':'hindi cartoon','pa':'punjabi cartoon'}[l],{'en':'bedtime story','hi':'hindi kahani','pa':'punjabi kahani'}[l]]
+    L.append(dict(video=F+'.mp4',thumb=F+'_thumb.png',title=t,description=d+'\n\n'+'\n'.join(C)+'\n\n'+sub[l],tags=tg,language=l,privacy='public',publishAt=P))
+    L.append(dict(video=F+'_short.mp4',title=S[e,l],description=d+'\n\n'+sub[l]+' #shorts',tags=tg+['shorts'],language=l,privacy='public',publishAt=P))
+json.dump(L,open('/home/claude/film/day.json','w'),ensure_ascii=False,indent=1); print(len(L),P)
