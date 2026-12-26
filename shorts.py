@@ -9,7 +9,7 @@ S0={k:Scene(k) for k in SC}; off={};o=0
 for k in SC: off[k]=o; o+=S0[k].dur
 segs=[(n,S0[n].T(a),S0[n].T(b)),('sub',0,S0['sub'].dur)]
 def ts(x): return f'{int(x//3600)}:{int(x//60)%60:02d}:{x%60:05.2f}'
-FN_={'hi':'Baloo 2','pa':'Baloo Paaji 2','en':'Comic Relief'}[CL]; ev=[]; t0=0
+FN_={'hi':'KidsCap hi','pa':'KidsCap pa','en':'Comic Relief'}[CL]; ev=[]; t0=0
 for k,x,y in segs:
     for l0,l1,w,txt,*_ in S0[k].lines:
         if l1>x and l0<y:
@@ -18,9 +18,9 @@ for k,x,y in segs:
                 if len(cur)+len(q)>24: lines.append(cur); cur=q
                 else: cur=(cur+' '+q).strip()
             lines.append(cur); pg=['\\N'.join(lines[i:i+2]) for i in range(0,len(lines),2)]; tot=sum(map(len,pg)); u=max(l0,x)
-            for g in pg: d=(l1-max(l0,x))*len(g)/tot; ev.append(f"Dialogue: 0,{ts(t0+u-x)},{ts(t0+min(u+d,y)-x)},C,,0,0,0,,{g.replace('।','')}"); u+=d
+            for g in pg: d=(l1-max(l0,x))*len(g)/tot; ev.append(f"Dialogue: 0,{ts(t0+u-x)},{ts(t0+min(u+d,y)-x)},{'T' if k=='sub' else 'C'},,0,0,0,,{g.replace('।','')}"); u+=d
     t0+=y-x
-open(f'{OUT}/cap.ass','w').write(f"[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\nStyle: C,{FN_},{78 if CL=='en' else 92},&H00FFFFFF,&H006F2A3A,&H00401C15,1,1,9,3,8,60,60,1450\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n"+'\n'.join(ev))
+open(f'{OUT}/cap.ass','w').write(f"[Script Info]\nPlayResX: 1080\nPlayResY: 1920\n[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV\nStyle: C,{FN_},{78 if CL=='en' else 92},&H00FFFFFF,&H006F2A3A,&H00401C15,1,1,9,3,8,60,60,1450\nStyle: T,{FN_},{84 if CL=='en' else 98},&H00FFFFFF,&H006F2A3A,&H00401C15,1,1,10,3,8,60,60,230\n[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n"+'\n'.join(ev))
 x,sr=sf.read(f'aud/{TAG}.wav'); A=[]
 for k,p,q in segs:
     w=x[int((off[k]+p)*sr):int((off[k]+q)*sr)].copy(); f=int(.12*sr); w[:f]*=np.linspace(0,1,f)[:,None]; w[-f:]*=np.linspace(1,0,f)[:,None]; A.append(w)
