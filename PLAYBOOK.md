@@ -1,6 +1,6 @@
 # Kids Cartoons: how to make a day's videos
 
-Every run makes **2 new stories x 3 languages (English, Hindi, Punjabi) = 6 films of 10+ minutes, plus 6 Shorts**, and queues them for the YouTube channel **Kids Cartoons**.
+Every run makes **2 new stories x 3 languages (English, Hindi, Punjabi) = 6 films of 10+ minutes, plus 3 Shorts** (one per language, from whichever story has the funnier moment), 9 videos in all, and queues them for the YouTube channel **Kids Cartoons**.
 
 ## Files
 - `epN_story.py`: the script. `TITLE={'en':(big,small),'hi':..,'pa':..}`; `SC[scene]` is a list of pauses (floats), cue marks (strings) and lines `(who, English, Hindi, Punjabi)`. Optional `CLIP={'epN':(scene, start cue, end cue)}` picks the 20 to 35 second Short. Copy the shape of `ep2_story.py`.
@@ -11,7 +11,7 @@ Every run makes **2 new stories x 3 languages (English, Hindi, Punjabi) = 6 film
 - `sub` is added to every film automatically: the hand taps Subscribe, then the bell. Never remove it, the user asked for it.
 
 ## Steps
-1. `bash setup.sh`. 2. Read EPISODES.md and the user's plan document; choose 2 ideas (the user's own ideas first). 3. Write both scripts. 4. `EP=epN CL=en python3 tts.py`, then print `Scene(n).m` and `.lines` and write scenes against the REAL line numbers. 5. Draw test frames of every scene with `shot()` in `render.py`, look at them, fix them. Test one tall frame too (`VERT=1`). 6. `bash make_day.sh epA epB` in the background and wait for ALLDONE. 7. Check. 8. Queue. 9. Save the studio.
+1. `bash setup.sh`. 2. Read EPISODES.md and the user's plan document; choose 2 ideas (the user's own ideas first). 3. Write both scripts. 4. `EP=epN CL=en python3 tts.py`, then print `Scene(n).m` and `.lines` and write scenes against the REAL line numbers. 5. Draw test frames of every scene with `shot()` in `render.py`, look at them, fix them. Test one tall frame too (`VERT=1`). 6. `SHORTS=epA bash make_day.sh epA epB` in the background (SHORTS names the one story that gets Shorts) and wait for ALLDONE. 7. Check. 8. Queue. 9. Save the studio.
 
 ## Quality rules
 - Real stories with a problem, a turn, jokes, a running gag and a warm idea shown through action. No two episodes with the same plot shape. Each story needs at least one brand new place and one new prop or character. YouTube takes monetization from channels that look templated.
@@ -24,9 +24,9 @@ Every run makes **2 new stories x 3 languages (English, Hindi, Punjabi) = 6 film
 Every film is 10:00 or longer with picture and sound of equal length; every Short is under 60 seconds and 1080x1920; look at frames from the start, middle and end of each; run speech recognition on a sample of lines per language (whisper small for Hindi; it is weak at Punjabi). If a film fails and can't be fixed, leave that film out and say so. Never queue a broken film.
 
 ## Queueing (main branch of this repository)
-1. Clone `main` separately. If its `queue.json` holds films whose `publishAt` is still in the future by more than 24 hours and that this run didn't make, stop and report, so nothing is overwritten.
-2. Write `day.json`: 12 entries (`example_mkday.py` shows how, with chapters worked out from the real scene lengths). Films need `thumb`; Shorts don't. `language` en, hi or pa. `privacy` "public". `publishAt` = 22:00 America/Toronto on the target date, with the right offset (-05:00 winter, -04:00 summer). Titles up to 100 characters in the film's own language with a few English search words; Shorts' titles end with #shorts. Descriptions in the film's language, with chapters for the films.
-3. `python3 queue_video.py day.json <main clone>`, then `bash push_queue.sh <main clone>`. It must print PUSHED 12 videos. Only `main` and `upload-parts` in this repository may ever be force-pushed; never `studio`.
+1. Clone `main` separately. **YouTube accepts only 10 uploads per 24 hours on this channel** (seen on 26 December 2026: uploadLimitExceeded). So queue at most 9 new videos a run. Videos already in the list may still be waiting for that limit: `queue_video.py` keeps them in front, never remove them by hand.
+2. Write `day.json`: 9 entries, the 6 films first, then the 3 Shorts (`example_mkday.py` shows how, with chapters worked out from the real scene lengths). Films need `thumb`; Shorts don't. `language` en, hi or pa. `privacy` "public". `publishAt` = 22:00 America/Toronto on the target date, with the right offset (-05:00 winter, -04:00 summer). Titles up to 100 characters in the film's own language with a few English search words; Shorts' titles end with #shorts. Descriptions in the film's language, with chapters for the films.
+3. `python3 queue_video.py day.json <main clone>`, then `bash push_queue.sh <main clone>`. It must print PUSHED and a count of at least 9. Only `main` and `upload-parts` in this repository may ever be force-pushed; never `studio`.
 4. The user's own Google script checks every hour and uploads them as scheduled videos, already marked made for kids. They go public by themselves at `publishAt`. Say "queued", not "posted".
 
 ## Saving the studio (studio branch)

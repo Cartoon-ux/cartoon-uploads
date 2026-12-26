@@ -7,7 +7,7 @@ for E in "$@"; do for L in en hi pa; do T=${E}_$L; export EP=$E CL=$L
 done; done
 for E in "$@"; do for L in en hi pa; do T=${E}_$L; export EP=$E CL=$L
   [ -s aud/$T.wav ] || python3 audio.py >log/aud_$T.txt 2>&1 || echo "FAILED sound $T"
-  [ -s final/${T}_short.mp4 ] || VERT=1 python3 shorts.py >log/short_$T.txt 2>&1 || echo "FAILED short $T"
+  [ -n "$SHORTS" ] && [ "$SHORTS" != "$E" ] || [ -s final/${T}_short.mp4 ] || VERT=1 python3 shorts.py >log/short_$T.txt 2>&1 || echo "FAILED short $T"
   python3 thumb.py >/dev/null 2>&1 || echo "FAILED thumb $T"
   bash render_all.sh $T; [ -s final/$T.mp4 ] || bash finish.sh $T
 done; done; echo ALLDONE
