@@ -209,6 +209,8 @@ def hair_front(c,n,C,f,t):
         if C.get('fringe'): p=path(('M',-r-3,2),('C',-r-6,-r*1.4,r+6,-r*1.4,r+3,2),('L',r*.8,-r*.35),('L',-r*.8,-r*.35),close=True)
         else: p=path(('M',-r-3,-8),('C',-r-2,-r*1.35,r+2,-r*1.35,r+3,-8),('Q',r*.6,-r*.8,0,-r*.72),('Q',-r*.6,-r*.8,-r-3,-8),close=True)
         shp(c,p,h)
+XB={}   # paint on a face, drawn under the eyes: XB[name]=fn(c,C,t)
+XH={}   # extra things on a head this moment: XH[name]=fn(c,C,t,talk,emo); face centre (8,-2), clear it after use
 def char(c,n,x,y,s=1.,face=1,t=0,walk=None,pose='idle',emo='happy',talk=0.,look=(0.3,0),lean=0,bob=0,sit=False,speak=False,run=0,cap=False,tears=False,bucket=0,hold=None,noarms=False,shadow=True,rainhood=False,squash=1.):
     C=CH[n]
     if cap: C=dict(C,shirt=0xBFD7F5,sl=0xBFD7F5,leg_c=C['skin'],shoe=0x9FC3EE,cap=1,dress=1)
@@ -304,6 +306,7 @@ def char(c,n,x,y,s=1.,face=1,t=0,walk=None,pose='idle',emo='happy',talk=0.,look=
     c.drawPath(path(('M',-r+7,-20),('Q',-r+2,r*.75,0,r*.84),('Q',-r*.62,r*.5,-r+7,-20),close=True),F(0x3A1030,.10))
     ex=8
     for q in(-1,1): c.drawOval(skia.Rect.MakeLTRB(ex+q*34-11,17,ex+q*34+11,32),F(0xFF5A6A,.30))
+    if n in XB: XB[n](c,C,t)
     brow={'mina':0x2B1A22,'toby':0xB4501C,'gus':0xF4F1EA,'mayor':0x5A3C28}.get(n,C.get('hair',OL))
     ey=-2
     eyes(c,ex,ey,23,13.5,18,emo,t,seed,look,brow=brow,bw=9 if n in('gus','mayor') else 6)
@@ -327,6 +330,7 @@ def char(c,n,x,y,s=1.,face=1,t=0,walk=None,pose='idle',emo='happy',talk=0.,look=
     if big: ell(c,ex+7,17,14,12,nc,4)
     else: c.drawPath(path(('M',ex+3,12),('Q',ex+15,15,ex+5,21)),K(mix(C['skin'],0x401020,.45),5))
     hair_front(c,n,C,1,t)
+    if n in XH: XH[n](c,C,t,talk,emo)
     if bucket>0:
         c.save(); c.translate(0,-(1-bucket)*300); p=path(('M',-86,30),('L',-62,-98),('L',62,-98),('L',86,30),close=True); shp(c,p,0x8FA6B8,6); c.drawLine(-82,10,82,10,K(0x6B8294,7)); c.drawPath(path(('M',-84,24),('Q',0,92,84,24)),K(0x5A6D7C,6)); c.restore()
     c.restore()

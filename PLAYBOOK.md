@@ -8,10 +8,12 @@ Every run makes **2 new stories x 3 languages (English, Hindi, Punjabi) = 6 film
 - `epN_audio.py`: `CUES` (music per stretch) and `effects()`. Styles are in `audio.py`; `song:<passes>:<voices>` makes a sung number.
 - `thumb.py`: add a branch for each new episode, with words in all three languages.
 - Characters: mina, toby, gus, mayor, ann, bob, lee, rosa (`char`/`A`), `puff`, `grandma`, `duck`, `owl`, `echo` (in ep2_scenes). Moods: happy sad angry scared surprised laugh shy closed sleepy. Poses: `POSE` in eng.py, and `dance`.
+- From ep3 and ep4: `kite` Tara, `sheep`, `spider`, `balloon`, `umb`, `chairgus` (ep3_scenes); `dayc` (a Day), `tort` Madam Soon, `tin`, `bench`, `lens`, `board` (ep4_scenes). Voices added: kite, tort, bob, lee, rosa. `XH[name]` draws something on a head (hat, crown), `XB[name]` paints a face under the eyes; clear both at the end of a scene.
+- An episode's audio file may set its own `TH`, `THC`, `BO`, `BOC`, `SN`, `SNC` (32 beats each), so every story gets its own tunes.
 - `sub` is added to every film automatically: the hand taps Subscribe, then the bell. Never remove it, the user asked for it.
 
 ## Steps
-1. `bash setup.sh`. 2. Read EPISODES.md and the user's plan document; choose 2 ideas (the user's own ideas first). 3. Write both scripts. 4. `EP=epN CL=en python3 tts.py`, then print `Scene(n).m` and `.lines` and write scenes against the REAL line numbers. 5. Draw test frames of every scene with `shot()` in `render.py`, look at them, fix them. Test one tall frame too (`VERT=1`). 6. `SHORTS=epA bash make_day.sh epA epB` in the background (SHORTS names the one story that gets Shorts) and wait for ALLDONE. 7. Check. 8. Queue. 9. Save the studio.
+1. `bash setup.sh`. 2. Read EPISODES.md and the user's plan document; choose 2 ideas (the user's own ideas first). 3. Write both scripts. 4. `EP=epN CL=en python3 tts.py`, then print `Scene(n).m` and `.lines` and write scenes against the REAL line numbers. 5. Draw test frames of every scene with `shot()` in `render.py`, look at them, fix them. `EP=epN CL=en python3 t.py s01:12 s02:@L3+1,title+2` makes test sheets. Test one tall frame too (`VERT=1`). 6. `SHORTS=epA bash make_day.sh epA epB` in the background (SHORTS names the one story that gets Shorts) and wait for ALLDONE. 7. Check. 8. Queue. 9. Save the studio.
 
 ## Quality rules
 - Real stories with a problem, a turn, jokes, a running gag and a warm idea shown through action. No two episodes with the same plot shape. Each story needs at least one brand new place and one new prop or character. YouTube takes monetization from channels that look templated.
@@ -25,7 +27,7 @@ Every film is 10:00 or longer with picture and sound of equal length; every Shor
 
 ## Queueing (main branch of this repository)
 1. Clone `main` separately. **YouTube accepts only 10 uploads per 24 hours on this channel** (seen on 26 December 2026: uploadLimitExceeded). So queue at most 9 new videos a run. Videos already in the list may still be waiting for that limit: `queue_video.py` keeps them in front, never remove them by hand.
-2. Write `day.json`: 9 entries, the 6 films first, then the 3 Shorts (`example_mkday.py` shows how, with chapters worked out from the real scene lengths). Films need `thumb`; Shorts don't. `language` en, hi or pa. `privacy` "public". `publishAt` = 22:00 America/Toronto on the target date, with the right offset (-05:00 winter, -04:00 summer). Titles up to 100 characters in the film's own language with a few English search words; Shorts' titles end with #shorts. Descriptions in the film's language, with chapters for the films.
+2. Write `day.json`: 9 entries, the 6 films first, then the 3 Shorts (`mkday.py` from the last run shows how, with chapters worked out from the real scene lengths). Films need `thumb`; Shorts don't. `language` en, hi or pa. `privacy` "public". `publishAt` = 22:00 America/Toronto on the target date, with the right offset (-05:00 winter, -04:00 summer). Titles up to 100 characters in the film's own language with a few English search words; Shorts' titles end with #shorts. Descriptions in the film's language, with chapters for the films.
 3. `python3 queue_video.py day.json <main clone>`, then `bash push_queue.sh <main clone>`. It must print PUSHED and a count of at least 9. Only `main` and `upload-parts` in this repository may ever be force-pushed; never `studio`.
 4. The user's own Google script checks every hour and uploads them as scheduled videos, already marked made for kids. They go public by themselves at `publishAt`. Say "queued", not "posted".
 
@@ -36,3 +38,5 @@ Commit new episode files and EPISODES.md to `studio` with a normal push. Don't c
 - Record all voices before rendering: recording and rendering together makes both about four times slower.
 - The workspace can restart in the middle. Files survive, so remove `out/*/tmp_*` and run `make_day.sh` again: finished pieces are kept.
 - `asr2.py <every nth line>` checks speech (needs EP and CL). It reads Hindi roughly and often fails on Punjabi, so for Punjabi check that each line has a sensible length and loudness.
+- Recording all six takes about 25 minutes and rendering about 65 minutes (27 December 2026).
+- Don't import an older epN_scenes file from a new one: it stops when the scene lists differ. Copy the function instead.
