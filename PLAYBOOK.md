@@ -9,6 +9,7 @@ Every run makes **2 new stories x 3 languages (English, Hindi, Punjabi) = 6 film
 - `thumb.py`: add a branch for each new episode, with words in all three languages.
 - Characters: mina, toby, gus, mayor, ann, bob, lee, rosa (`char`/`A`), `puff`, `grandma`, `duck`, `owl`, `echo` (in ep2_scenes). Moods: happy sad angry scared surprised laugh shy closed sleepy. Poses: `POSE` in eng.py, and `dance`.
 - From ep3 and ep4: `kite` Tara, `sheep`, `spider`, `balloon`, `umb`, `chairgus` (ep3_scenes); `dayc` (a Day), `tort` Madam Soon, `tin`, `bench`, `lens`, `board` (ep4_scenes). Voices added: kite, tort, bob, lee, rosa. `XH[name]` draws something on a head (hat, crown), `XB[name]` paints a face under the eyes; clear both at the end of a scene.
+- From ep5 and ep6: `dragon`, `hill` (Dumple asleep), `sheep`, `rock`, `housefront`, `dhat` signs, `flower`, `tree`, `picnic`, `sitk` (sitting on grass) (ep5_scenes); `kulfi`, `kface`, `gwave`, `van`, `camel`, `road`, `bbase` (beach), `bathroom`, `pothat` (ep6_scenes). Voices added: drag, kulfi, wave.
 - An episode's audio file may set its own `TH`, `THC`, `BO`, `BOC`, `SN`, `SNC` (32 beats each), so every story gets its own tunes.
 - `sub` is added to every film automatically: the hand taps Subscribe, then the bell. Never remove it, the user asked for it.
 
