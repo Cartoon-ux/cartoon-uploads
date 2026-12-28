@@ -1,4 +1,4 @@
-"""Add the day's finished films to the upload repo. Videos from earlier runs stay in front until their publish time has passed.
+"""Add the day's finished films to the upload repo. Videos from earlier runs stay in front until 48 hours after their publish time.
 usage: queue_video.py <day.json> <repo clone folder>
 day.json: list of {"video","thumb"(optional),"title","description","tags":[..],"language":"en|hi|pa","privacy","publishAt"(optional, ISO with offset)}"""
 import sys,json,os,shutil,hashlib
@@ -8,7 +8,7 @@ assert os.path.isdir(repo+'/.git'),'not a git clone'
 for d in L:
     assert d['privacy'] in('private','unlisted','public') and 0<len(d['title'])<=100 and len(d['description'].encode())<=5000 and not set('<>')&set(d['title']+d['description']),d['title']
 old=json.load(open(repo+'/queue.json')).get('videos',[]) if os.path.exists(repo+'/queue.json') else []
-now=datetime.now(timezone.utc); old=[v for v in old if v.get('publishAt') and datetime.fromisoformat(v['publishAt'])>now-timedelta(hours=3)]   # may still be waiting for YouTube's daily limit
+now=datetime.now(timezone.utc); old=[v for v in old if v.get('publishAt') and datetime.fromisoformat(v['publishAt'])>now-timedelta(hours=48)]   # late ones may still be waiting for YouTube's daily limit; the uploader gives them the next 10 PM
 keep={v['id'] for v in old}
 for n in (os.listdir(repo+'/video') if os.path.isdir(repo+'/video') else []):
     if n not in keep: shutil.rmtree(f'{repo}/video/{n}')

@@ -30,17 +30,40 @@ function uploadNext() {
     const r = UrlFetchApp.fetch(BASE + 'queue.json', {muteHttpExceptions: true});
     if (r.getResponseCode() === 404) { Logger.log('Nothing waiting.'); return; }
     if (r.getResponseCode() !== 200) throw new Error('GitHub answered ' + r.getResponseCode());
-    const list = JSON.parse(r.getContentText()).videos, began = Date.now();
+    const began = Date.now(), list = order_(JSON.parse(r.getContentText()).videos, began);
     let failed = '';
     for (const v of list) {
       if (p.getProperty('done_' + v.id)) continue;
       if (Date.now() - began > 200000) { Logger.log('Pausing. The next run carries on.'); return; }
       try { if (!uploadOne_(p, v, began)) return; }
-      catch (e) { failed += v.title + ': ' + e.message + '\n'; }   // one bad video must not block the others
+      catch (e) {
+        // A daily limit stops every video, and each refused try uses up Google's 100 tries a day. So stop here; the next hourly run tries once more.
+        if (isLimit_(e.message)) { Logger.log('Daily limit reached at: ' + v.title + '. The next run tries again.\n' + e.message); break; }
+        failed += v.title + ': ' + e.message + '\n';               // one bad video must not block the others
+      }
     }
     if (failed) throw new Error(failed);
-    Logger.log('Everything in the list is uploaded.');
+    Logger.log('Still waiting: ' + list.filter(v => !p.getProperty('done_' + v.id)).length);
   } finally { lock.releaseLock(); }
+}
+
+function isLimit_(m) { return /uploadLimitExceeded|quotaExceeded|rateLimitExceeded|RATE_LIMIT_EXCEEDED|RESOURCE_EXHAUSTED/.test(m); }
+
+// Videos due in the next 23 hours go first, then late ones (they use the spare uploads), then later days.
+function order_(list, now) {
+  const rank = v => {
+    const h = v.publishAt ? (new Date(v.publishAt).getTime() - now) / 3600000 : 0;
+    return h > 0 && h <= 23 ? 0 : h <= 0 ? 1 : 2;
+  };
+  return list.map((v, i) => [rank(v), i, v]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+}
+
+// The planned time, or for a late video the next 10 PM in Toronto.
+function publishTime_(v, now) {
+  if (new Date(v.publishAt).getTime() > now) return v.publishAt;
+  const ten = t => Utilities.formatDate(new Date(t), 'America/Toronto', "yyyy-MM-dd'T'22:00:00XXX");
+  const today = ten(now);
+  return new Date(today).getTime() > now + 600000 ? today : ten(now + 86400000);
 }
 
 // Returns true when the video is up, false when time ran out and the next run should carry on.
@@ -77,7 +100,7 @@ function uploadOne_(p, v, began) {
 
 function start_(v) {
   const status = {privacyStatus: v.privacy, selfDeclaredMadeForKids: /^yes$/i.test(MADE_FOR_KIDS)};
-  if (v.publishAt && new Date(v.publishAt).getTime() > Date.now()) { status.privacyStatus = 'private'; status.publishAt = v.publishAt; }   // goes public by itself at that time
+  if (v.publishAt) { status.privacyStatus = 'private'; status.publishAt = publishTime_(v, Date.now()); }   // goes public by itself at that time
   const r = UrlFetchApp.fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', {
     method: 'post', contentType: 'application/json; charset=UTF-8', muteHttpExceptions: true,
     headers: {Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': String(v.size)},
