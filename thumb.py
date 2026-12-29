@@ -24,6 +24,13 @@ elif EP=='ep6':
     import ep6_scenes as X; CAM[:]=[1300,540,1,0,0]; X.bbase(c,None,3.); c.restore(); glow(c,1240,700,760,0xFFF6C8,.6)
     X.kulfi(c,1180,1060,2.25,1.2,'laugh',.7,pose='wave',melt=.8,shades=False); X.case(c,1560,1070,2.1,-5); char(c,'toby',420,1330,2.1,1,1.2,pose='face',emo='surprised',talk=.6,shadow=False,look=(.7,-.1)); puff(c,1680,430,1.35,.5,'scared',.6,face=-1,look=(.4,.4))
     a,b={'en':('A SNOWMAN','AT THE BEACH!'),'hi':('बर्फ़ का पुतला','समंदर पर!'),'pa':('ਬਰਫ਼ ਦਾ ਪੁਤਲਾ','ਸਮੁੰਦਰ ਉੱਤੇ!')}[CL]; T2(540,170,136,a,0xFFFFFF,-4); T2(540,340 if CL=='en' else 370,112 if CL=='en' else 165,b,0xFFD23F,-4)
+elif EP=='ep7':
+    import ep7_scenes as X; CAM[:]=[1500,540,1,0,0]; sky(c,'night'); glow(c,1130,560,900,0x8FA0FF,.35); lay(c,'cn',.25,-200,a=.6); CAM[:]=[960,540,1,0,0]; X.beam(c,1600,240,.5,2300,.5,.2); X.lh(c,1600,900,1.0,1.,1.); lay(c,'fogb',.3,620); X.ship(c,1010,900,1.05,1.2,1,-5,'laugh',.7,pose='wave',qk=.8); lay(c,'fogf',.5,760); char(c,'mina',250,1290,1.95,1,1.2,pose='up',emo='laugh',talk=.7,shadow=False,look=(.6,-.3))
+    a,b={'en':('A SHIP','ON A HILL?!'),'hi':('पहाड़ी पर','जहाज़?!'),'pa':('ਪਹਾੜੀ ਉੱਤੇ','ਜਹਾਜ਼?!')}[CL]; T2(400,180 if CL=='en' else 160,175 if CL=='en' else 165,a,0xFFFFFF,-4); T2(500 if CL=='en' else 450,370 if CL=='en' else 390,130 if CL=='en' else 200,b,0xFFD23F,-4)
+elif EP=='ep8':
+    import ep8_scenes as X; CAM[:]=[1000,540,1,0,0]; sky(c,'day'); lay(c,'cw',.25,-60); wld(c); c.drawImage(IM('tday'),0,0,LIN); c.restore(); glow(c,1300,700,900,0xFFF6C8,.6)
+    char(c,'mayor',560,1420,2.35,1,1.2,pose='reach',emo='scared',talk=.6,shadow=False,look=(.7,-.1)); X.sf(c,'mayor',1390,1420,2.35,1,1.2,1.,.98,True,'angry',.5,(-.7,0),pose='hips'); char(c,'toby',1780,1330,1.5,-1,1.9,pose='face',emo='surprised',talk=.6,shadow=False)
+    a,b={'en':('MY SHADOW','QUIT!'),'hi':('मेरा साया','भाग गया!'),'pa':('ਮੇਰਾ ਪਰਛਾਵਾਂ','ਭੱਜ ਗਿਆ!')}[CL]; T2(545,170 if CL=='en' else 150,138,a,0xFFFFFF,-4); T2(520 if CL=='en' else 500,350 if CL=='en' else 350,200 if CL=='en' else 170,b,0xFFD23F,-4)
 else:
     sky(c,'day'); lay(c,'cw',.25,-80); c.save(); c.translate(-900,40); c.drawImage(IM('canyon'),0,0,LIN); c.restore(); glow(c,1300,700,760,0xFFF6C8,.55)
     echo(c,1330,1040,3.0,.35,'laugh',.75,arms='up'); char(c,'toby',560,1330,2.4,1,1.2,pose='open',emo='surprised',talk=.7,shadow=False)

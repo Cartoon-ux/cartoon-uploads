@@ -10,6 +10,7 @@ Every run makes **2 new stories x 3 languages (English, Hindi, Punjabi) = 6 film
 - Characters: mina, toby, gus, mayor, ann, bob, lee, rosa (`char`/`A`), `puff`, `grandma`, `duck`, `owl`, `echo` (in ep2_scenes). Moods: happy sad angry scared surprised laugh shy closed sleepy. Poses: `POSE` in eng.py, and `dance`.
 - From ep3 and ep4: `kite` Tara, `sheep`, `spider`, `balloon`, `umb`, `chairgus` (ep3_scenes); `dayc` (a Day), `tort` Madam Soon, `tin`, `bench`, `lens`, `board` (ep4_scenes). Voices added: kite, tort, bob, lee, rosa. `XH[name]` draws something on a head (hat, crown), `XB[name]` paints a face under the eyes; clear both at the end of a scene.
 - From ep5 and ep6: `dragon`, `hill` (Dumple asleep), `sheep`, `rock`, `housefront`, `dhat` signs, `flower`, `tree`, `picnic`, `sitk` (sitting on grass) (ep5_scenes); `kulfi`, `kface`, `gwave`, `van`, `camel`, `road`, `bbase` (beach), `bathroom`, `pothat` (ep6_scenes). Voices added: drag, kulfi, wave.
+- From ep7 and ep8: `noor`, `pip` (and `noork`, `pipk` as children), `lh` lighthouse, `beam`, `ship`, fog banks and `wb` (the valley at night), `lroom`/`rb` lamp room, `fpuff` (Puff full of lights), `mapv` (seen from above), `submarine`, `cow`, `table` (ep7_scenes); `sf` (a living shadow of anyone), `B` (an actor with a real shadow on the ground), `rabbit`/`goose`/`elephant` shadow pictures, `ant`, `statue`, `bed`, `lantern`, `candle` (ep8_scenes). Voices added: noor, pip, shad.
 - An episode's audio file may set its own `TH`, `THC`, `BO`, `BOC`, `SN`, `SNC` (32 beats each), so every story gets its own tunes.
 - `sub` is added to every film automatically: the hand taps Subscribe, then the bell. Never remove it, the user asked for it.
 
@@ -36,6 +37,9 @@ Every film is 10:00 or longer with picture and sound of equal length; every Shor
 Commit new episode files and EPISODES.md to `studio` with a normal push. Don't commit voices, renders or models.
 
 ## Practical notes
+- Commands in the shell stop after 2 minutes unless they are started detached: use `setsid nohup bash make_day.sh ... > log/day.txt 2>&1 < /dev/null &` and then wait in short turns.
+- If the Punjabi voice download is cut off, continue it with `curl -C -` instead of starting again.
+- `chk_voices.py` finds missing, too long or silent lines.
 - Record all voices before rendering: recording and rendering together makes both about four times slower.
 - The workspace can restart in the middle. Files survive, so remove `out/*/tmp_*` and run `make_day.sh` again: finished pieces are kept.
 - `asr2.py <every nth line>` checks speech (needs EP and CL). It reads Hindi roughly and often fails on Punjabi, so for Punjabi check that each line has a sensible length and loudness.
