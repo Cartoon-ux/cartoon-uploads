@@ -40,6 +40,7 @@ Commit new episode files and EPISODES.md to `studio` with a normal push. Don't c
 - Commands in the shell stop after 2 minutes unless they are started detached: use `setsid nohup bash make_day.sh ... > log/day.txt 2>&1 < /dev/null &` and then wait in short turns.
 - If the Punjabi voice download is cut off, continue it with `curl -C -` instead of starting again.
 - `chk_voices.py` finds missing, too long or silent lines.
+- `python3 chk_film.py ep7_en ep8_en_short` checks length, sound and size and makes a sheet of frames in /tmp.
 - Record all voices before rendering: recording and rendering together makes both about four times slower.
 - The workspace can restart in the middle. Files survive, so remove `out/*/tmp_*` and run `make_day.sh` again: finished pieces are kept.
 - `asr2.py <every nth line>` checks speech (needs EP and CL). It reads Hindi roughly and often fails on Punjabi, so for Punjabi check that each line has a sensible length and loudness.
