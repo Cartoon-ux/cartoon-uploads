@@ -85,7 +85,8 @@ def ltext(s,sz,col,o=26,oc=0x3A2A6F):
     except Exception: pass
     b=f.getbbox(s,stroke_width=o//2); im=Image.new('RGBA',(b[2]-b[0]+20,b[3]-b[1]+30))
     rgb=lambda c:(c>>16&255,c>>8&255,c&255); d=ImageDraw.Draw(im); at=(10-b[0],10-b[1])
-    d.text((at[0],at[1]+9),s,font=f,fill=rgb(0x1C1540),stroke_width=o//2,stroke_fill=rgb(0x1C1540)); d.text(at,s,font=f,fill=rgb(col),stroke_width=o//2,stroke_fill=rgb(oc))
+    if o:  d.text((at[0],at[1]+9),s,font=f,fill=rgb(0x1C1540),stroke_width=o//2,stroke_fill=rgb(0x1C1540))
+    d.text(at,s,font=f,fill=rgb(col),stroke_width=o//2,stroke_fill=rgb(oc))
     return skia.Image.fromarray(np.array(im),colorType=skia.kRGBA_8888_ColorType)
 def ltitle(c,s,x,y,sz,col,k=1.,o=26,rot=0):
     im=ltext(s,sz,col,o); c.save(); c.translate(x,y); c.rotate(rot); z=max(.01,k); c.scale(z,z); c.drawImage(im,-im.width()/2,-im.height()/2,skia.SamplingOptions(skia.FilterMode.kLinear,skia.MipmapMode.kLinear)); c.restore()

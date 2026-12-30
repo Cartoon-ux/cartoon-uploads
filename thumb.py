@@ -31,6 +31,14 @@ elif EP=='ep8':
     import ep8_scenes as X; CAM[:]=[1000,540,1,0,0]; sky(c,'day'); lay(c,'cw',.25,-60); wld(c); c.drawImage(IM('tday'),0,0,LIN); c.restore(); glow(c,1300,700,900,0xFFF6C8,.6)
     char(c,'mayor',560,1420,2.35,1,1.2,pose='reach',emo='scared',talk=.6,shadow=False,look=(.7,-.1)); X.sf(c,'mayor',1390,1420,2.35,1,1.2,1.,.98,True,'angry',.5,(-.7,0),pose='hips'); char(c,'toby',1780,1330,1.5,-1,1.9,pose='face',emo='surprised',talk=.6,shadow=False)
     a,b={'en':('MY SHADOW','QUIT!'),'hi':('मेरा साया','भाग गया!'),'pa':('ਮੇਰਾ ਪਰਛਾਵਾਂ','ਭੱਜ ਗਿਆ!')}[CL]; T2(545,170 if CL=='en' else 150,138,a,0xFFFFFF,-4); T2(520 if CL=='en' else 500,350 if CL=='en' else 350,200 if CL=='en' else 170,b,0xFFD23F,-4)
+elif EP=='ep9':
+    import ep9_scenes as X; CAM[:]=[1500,540,1,0,0]; X.L_(c,None,1.,0); c.restore(); glow(c,1150,650,900,0xFFD978,.75); X.swirl(c,1.3,13,1,1380,300,560,3)
+    X.book(c,'cook',930,1075,3.1,1.2,'laugh',.7,(-.2,0),1,arms='up'); X.book(c,'pir',1650,1075,3.0,1.9,'surprised',.6,(-.4,-.1),1,arms='up'); X.book(c,'blue',1290,1080,2.7,.6,'surprised',.4,(-.4,-.2),1,arms='up'); char(c,'toby',390,1360,2.3,1,1.2,pose='face',emo='surprised',talk=.7,shadow=False,look=(.8,-.1))
+    a,b={'en':('BOOKS THAT','TALK?!'),'hi':('बोलने वाली','किताबें?!'),'pa':('ਬੋਲਣ ਵਾਲੀਆਂ','ਕਿਤਾਬਾਂ?!')}[CL]; T2(540,170 if CL=='en' else 150,140 if CL=='en' else 160,a,0xFFFFFF,-4); T2(500 if CL=='en' else 480,350 if CL=='en' else 365,205 if CL=='en' else 195,b,0xFFD23F,-4)
+elif EP=='ep10':
+    import ep10_scenes as X; CAM[:]=[1500,540,1,0,0]; sky(c,'day'); lay(c,'cw',.25,-60); lay(c,'hwet',.45,40); wld(c); c.drawImage(IM('trk_day'),0,0,LIN); c.restore(); glow(c,1300,700,900,0xFFF6C8,.6)
+    char(c,'bob',250,1290,1.75,1,1.2,pose='reach',emo='surprised',shadow=False,look=(.8,.2)); char(c,'mayor',560,1300,1.8,1,1.2,pose='reach',emo='surprised',talk=.5,shadow=False,look=(.8,.3)); X.snail(c,1330,1050,3.2,.6,'surprised',.8,look=(.2,0),mv=.4); X.cupg(c,1262,562,1.55)
+    a,b={'en':('SLOWEST','WINS!'),'hi':('सबसे धीमा','जीतेगा!'),'pa':('ਸਭ ਤੋਂ ਹੌਲੀ','ਜਿੱਤੇਗਾ!')}[CL]; T2(560,180 if CL=='en' else 160,185 if CL=='en' else 180,a,0xFFFFFF,-4); T2(560,380 if CL=='en' else 390,215 if CL=='en' else 200,b,0xFFD23F,-4)
 else:
     sky(c,'day'); lay(c,'cw',.25,-80); c.save(); c.translate(-900,40); c.drawImage(IM('canyon'),0,0,LIN); c.restore(); glow(c,1300,700,760,0xFFF6C8,.55)
     echo(c,1330,1040,3.0,.35,'laugh',.75,arms='up'); char(c,'toby',560,1330,2.4,1,1.2,pose='open',emo='surprised',talk=.7,shadow=False)
