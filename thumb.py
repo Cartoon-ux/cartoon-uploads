@@ -39,6 +39,14 @@ elif EP=='ep10':
     import ep10_scenes as X; CAM[:]=[1500,540,1,0,0]; sky(c,'day'); lay(c,'cw',.25,-60); lay(c,'hwet',.45,40); wld(c); c.drawImage(IM('trk_day'),0,0,LIN); c.restore(); glow(c,1300,700,900,0xFFF6C8,.6)
     char(c,'bob',250,1290,1.75,1,1.2,pose='reach',emo='surprised',shadow=False,look=(.8,.2)); char(c,'mayor',560,1300,1.8,1,1.2,pose='reach',emo='surprised',talk=.5,shadow=False,look=(.8,.3)); X.snail(c,1330,1050,3.2,.6,'surprised',.8,look=(.2,0),mv=.4); X.cupg(c,1262,562,1.55)
     a,b={'en':('SLOWEST','WINS!'),'hi':('सबसे धीमा','जीतेगा!'),'pa':('ਸਭ ਤੋਂ ਹੌਲੀ','ਜਿੱਤੇਗਾ!')}[CL]; T2(560,180 if CL=='en' else 160,185 if CL=='en' else 180,a,0xFFFFFF,-4); T2(560,380 if CL=='en' else 390,215 if CL=='en' else 200,b,0xFFD23F,-4)
+elif EP=='ep11':
+    import ep11_scenes as X; CAM[:]=[1500,540,1,0,0]; sky(c,'day'); lay(c,'cw',.25,-60); wld(c); c.drawImage(IM('tday'),0,0,LIN); c.restore(); glow(c,1300,620,900,0xFFF6C8,.7)
+    X.ele(c,1130,1230,1.75,1.1,'surprised',.8,1,(.5,.3),trunk=(170,40),bow=1); char(c,'toby',330,1330,2.2,1,1.2,pose='face',emo='surprised',talk=.7,shadow=False,look=(.8,-.4)); X.button(c,1745,640,120,12); X.hen(c,1720,1075,2.1,1.,'sleepy',-1)
+    a,b={'en':('1 BUTTON =','1 ELEPHANT?!'),'hi':('एक बटन के','बदले हाथी?!'),'pa':('ਇੱਕ ਬਟਨ ਬਦਲੇ','ਹਾਥੀ?!')}[CL]; T2(520,150,132 if CL=='en' else 150,a,0xFFFFFF,-4); T2(560,310 if CL=='en' else 340,128 if CL=='en' else 165,b,0xFFD23F,-4)
+elif EP=='ep12':
+    import ep12_scenes as X; CAM[:]=[1500,540,1,0,0]; c.drawRect(skia.Rect.MakeWH(1920,1080),grad(0,1080,(0x2A3A9A,0x9AB0F0))); X.snowf(c,1.,90); glow(c,1180,600,900,0xDFF4FF,.7)
+    X.globe(c,1180,560,470,1.3,lambda q:X.innert(q,1.3),snow=1.2); X.finger(c,1560,250,1.1,CH['toby']['skin'],38); char(c,'toby',1790,1420,2.3,-1,1.2,emo='laugh',talk=.7,shadow=False,look=(.6,-.1),noarms=True); char(c,'mina',330,1390,2.5,1,1.2,pose='face',emo='surprised',talk=.7,shadow=False,look=(.8,-.2))
+    a,b={'en':('OUR TOWN','IS IN HERE?!'),'hi':('हमारा शहर','इसके अंदर?!'),'pa':('ਸਾਡਾ ਸ਼ਹਿਰ','ਇਸਦੇ ਅੰਦਰ?!')}[CL]; T2(455 if CL=='en' else 420,165,140 if CL=='en' else 160,a,0xFFFFFF,-4); T2(480,330 if CL=='en' else 355,122 if CL=='en' else 150,b,0xFFD23F,-4)
 else:
     sky(c,'day'); lay(c,'cw',.25,-80); c.save(); c.translate(-900,40); c.drawImage(IM('canyon'),0,0,LIN); c.restore(); glow(c,1300,700,760,0xFFF6C8,.55)
     echo(c,1330,1040,3.0,.35,'laugh',.75,arms='up'); char(c,'toby',560,1330,2.4,1,1.2,pose='open',emo='surprised',talk=.7,shadow=False)
